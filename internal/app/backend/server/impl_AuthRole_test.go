@@ -10,6 +10,7 @@ import (
 	"github.com/labstack/echo/v4"
 	"github.com/masraga/golang-echo-boilerplate/generated/api"
 	"github.com/masraga/golang-echo-boilerplate/internal/app/backend/server"
+	"github.com/masraga/golang-echo-boilerplate/internal/service"
 	"github.com/masraga/golang-echo-boilerplate/internal/service/auth"
 	"github.com/masraga/golang-echo-boilerplate/internal/testutil"
 	"go.uber.org/mock/gomock"
@@ -125,7 +126,7 @@ func TestServer_CreateAuthRole(t *testing.T) {
 			}
 
 			svc := server.NewServer(server.ServerOpts{
-				AuthService: tt.fields.AuthService,
+				Service: &service.Service{AuthService: tt.fields.AuthService},
 			})
 			err := svc.CreateAuthRole(ctx)
 			if err != nil {

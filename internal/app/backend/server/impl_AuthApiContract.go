@@ -12,7 +12,7 @@ func (s *Server) CreateAuthApiContract(ctx echo.Context) error {
 		return err
 	}
 
-	output, err := s.AuthService.CreateAuthApiContract(ctx.Request().Context(), auth.CreateAuthApiContractInput{
+	output, err := s.Service.AuthService.CreateAuthApiContract(ctx.Request().Context(), auth.CreateAuthApiContractInput{
 		Id:             reqBody.Id,
 		EndpointPath:   reqBody.EndpointPath,
 		EndpointMethod: reqBody.EndpointMethod,
@@ -25,7 +25,7 @@ func (s *Server) CreateAuthApiContract(ctx echo.Context) error {
 }
 
 func (s *Server) GetAuthApiContract(ctx echo.Context, id string) error {
-	output, err := s.AuthService.GetAuthApiContract(ctx.Request().Context(), auth.GetAuthApiContractInput{
+	output, err := s.Service.AuthService.GetAuthApiContract(ctx.Request().Context(), auth.GetAuthApiContractInput{
 		Id: id,
 	})
 	if err != nil {
@@ -35,7 +35,7 @@ func (s *Server) GetAuthApiContract(ctx echo.Context, id string) error {
 }
 
 func (s *Server) ListAuthApiContracts(ctx echo.Context) error {
-	output, err := s.AuthService.ListAuthApiContracts(ctx.Request().Context(), auth.ListAuthApiContractsInput{})
+	output, err := s.Service.AuthService.ListAuthApiContracts(ctx.Request().Context(), auth.ListAuthApiContractsInput{})
 	if err != nil {
 		return returnError(ctx, err)
 	}
@@ -53,7 +53,7 @@ func (s *Server) UpdateAuthApiContract(ctx echo.Context, id string) error {
 		return err
 	}
 
-	output, err := s.AuthService.UpdateAuthApiContract(ctx.Request().Context(), auth.UpdateAuthApiContractInput{
+	output, err := s.Service.AuthService.UpdateAuthApiContract(ctx.Request().Context(), auth.UpdateAuthApiContractInput{
 		Id:             id,
 		EndpointPath:   reqBody.EndpointPath,
 		EndpointMethod: reqBody.EndpointMethod,
@@ -67,7 +67,7 @@ func (s *Server) UpdateAuthApiContract(ctx echo.Context, id string) error {
 }
 
 func (s *Server) DeleteAuthApiContract(ctx echo.Context, id string) error {
-	output, err := s.AuthService.DeleteAuthApiContract(ctx.Request().Context(), auth.DeleteAuthApiContractInput{
+	output, err := s.Service.AuthService.DeleteAuthApiContract(ctx.Request().Context(), auth.DeleteAuthApiContractInput{
 		Id: id,
 	})
 	if err != nil {

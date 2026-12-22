@@ -12,7 +12,7 @@ func (s *Server) RegisterPhoneNumber(ctx echo.Context) error {
 	if err != nil {
 		return returnBadRequest(ctx, err.Error())
 	}
-	svc, err := s.AuthService.CreateNewAccount(ctx.Request().Context(), input)
+	svc, err := s.Service.AuthService.CreateNewAccount(ctx.Request().Context(), input)
 	if err != nil {
 		return returnError(ctx, err)
 	}
@@ -28,7 +28,7 @@ func (s *Server) bindRequestToCreateNewAccountInput(ctx echo.Context) (input aut
 	if err != nil {
 		return
 	}
-	phone, err := s.CryptoService.Decrypt(ctx.Request().Context(), crypto.DecryptInput{
+	phone, err := s.Service.CryptoService.Decrypt(ctx.Request().Context(), crypto.DecryptInput{
 		HashCode: reqBody.PhoneNo,
 	})
 	if err != nil {

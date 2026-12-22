@@ -10,6 +10,7 @@ import (
 	"github.com/labstack/echo/v4"
 	"github.com/masraga/golang-echo-boilerplate/generated/api"
 	"github.com/masraga/golang-echo-boilerplate/internal/app/backend/server"
+	"github.com/masraga/golang-echo-boilerplate/internal/service"
 	"github.com/masraga/golang-echo-boilerplate/internal/service/oauth"
 	"github.com/masraga/golang-echo-boilerplate/internal/testutil"
 	"github.com/masraga/golang-echo-boilerplate/internal/util/pointer"
@@ -83,7 +84,7 @@ func TestServer_GoogleOAuthCallback(t *testing.T) {
 				tt.mock(ctx, &tt, ctrl)
 			}
 			server := server.NewServer(server.ServerOpts{
-				OAuthService: tt.fields.OAuthService,
+				Service: &service.Service{OAuthService: tt.fields.OAuthService},
 			})
 
 			server.GoogleOAuthCallback(ctx, tt.args.input)

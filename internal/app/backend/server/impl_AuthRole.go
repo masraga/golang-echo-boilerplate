@@ -12,7 +12,7 @@ func (s *Server) CreateAuthRole(ctx echo.Context) error {
 		return err
 	}
 
-	output, err := s.AuthService.CreateAuthRole(ctx.Request().Context(), auth.CreateAuthRoleInput{
+	output, err := s.Service.AuthService.CreateAuthRole(ctx.Request().Context(), auth.CreateAuthRoleInput{
 		RoleName:    reqBody.RoleName,
 		Description: reqBody.Description,
 		OwnerId:     reqBody.OwnerId,
@@ -25,7 +25,7 @@ func (s *Server) CreateAuthRole(ctx echo.Context) error {
 }
 
 func (s *Server) GetAuthRole(ctx echo.Context, id string) error {
-	output, err := s.AuthService.GetAuthRole(ctx.Request().Context(), auth.GetAuthRoleInput{
+	output, err := s.Service.AuthService.GetAuthRole(ctx.Request().Context(), auth.GetAuthRoleInput{
 		Id: id,
 	})
 	if err != nil {
@@ -35,7 +35,7 @@ func (s *Server) GetAuthRole(ctx echo.Context, id string) error {
 }
 
 func (s *Server) ListAuthRoles(ctx echo.Context) error {
-	output, err := s.AuthService.ListAuthRoles(ctx.Request().Context(), auth.ListAuthRolesInput{})
+	output, err := s.Service.AuthService.ListAuthRoles(ctx.Request().Context(), auth.ListAuthRolesInput{})
 	if err != nil {
 		return returnError(ctx, err)
 	}
@@ -53,7 +53,7 @@ func (s *Server) UpdateAuthRole(ctx echo.Context, id string) error {
 		return err
 	}
 
-	output, err := s.AuthService.UpdateAuthRole(ctx.Request().Context(), auth.UpdateAuthRoleInput{
+	output, err := s.Service.AuthService.UpdateAuthRole(ctx.Request().Context(), auth.UpdateAuthRoleInput{
 		Id:          id,
 		RoleName:    reqBody.RoleName,
 		Description: reqBody.Description,
@@ -68,7 +68,7 @@ func (s *Server) UpdateAuthRole(ctx echo.Context, id string) error {
 }
 
 func (s *Server) DeleteAuthRole(ctx echo.Context, id string) error {
-	output, err := s.AuthService.DeleteAuthRole(ctx.Request().Context(), auth.DeleteAuthRoleInput{
+	output, err := s.Service.AuthService.DeleteAuthRole(ctx.Request().Context(), auth.DeleteAuthRoleInput{
 		Id: id,
 	})
 	if err != nil {

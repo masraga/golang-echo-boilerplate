@@ -11,6 +11,7 @@ import (
 	"github.com/masraga/golang-echo-boilerplate/generated/api"
 	"github.com/masraga/golang-echo-boilerplate/internal/app/backend/server"
 	"github.com/masraga/golang-echo-boilerplate/internal/crypto"
+	"github.com/masraga/golang-echo-boilerplate/internal/service"
 	"github.com/masraga/golang-echo-boilerplate/internal/testutil"
 	"go.uber.org/mock/gomock"
 )
@@ -38,7 +39,7 @@ func TestServer_CryptoEncryptText(t *testing.T) {
 		Return(crypto.EncryptOutput{Result: "encrypted-code"}, nil)
 
 	svc := server.NewServer(server.ServerOpts{
-		CryptoService: cryptoService,
+		Service: &service.Service{CryptoService: cryptoService},
 	})
 	err = svc.CryptoEncryptText(ctx)
 	if err != nil {

@@ -8,15 +8,15 @@ import (
 
 	"github.com/google/wire"
 	"github.com/masraga/golang-echo-boilerplate/external/gauth"
-	"github.com/masraga/golang-echo-boilerplate/internal/app/backend/server"
 	"github.com/masraga/golang-echo-boilerplate/internal/crypto"
 	"github.com/masraga/golang-echo-boilerplate/internal/ctxerr"
+	"github.com/masraga/golang-echo-boilerplate/internal/service"
 	"github.com/masraga/golang-echo-boilerplate/internal/service/auth"
 	"github.com/masraga/golang-echo-boilerplate/internal/service/notification"
 	"github.com/masraga/golang-echo-boilerplate/internal/service/oauth"
 )
 
-func InitializeService(ctx context.Context, config *Config) (*server.Server, error) {
+func InitializeService(ctx context.Context, config *Config) (*service.Service, error) {
 	wire.Build(
 		ProvideSqlDb,
 		ProvideDbTx,
@@ -71,9 +71,9 @@ func InitializeService(ctx context.Context, config *Config) (*server.Server, err
 		oauth.NewOAuthService,
 		wire.Bind(new(oauth.OAuthServiceInterface), new(*oauth.OAuthService)),
 
-		wire.Struct(new(server.ServerOpts), "*"),
-		server.NewServer,
+		wire.Struct(new(service.ServiceOpts), "*"),
+		service.NewService,
 	)
 
-	return &server.Server{}, nil
+	return &service.Service{}, nil
 }

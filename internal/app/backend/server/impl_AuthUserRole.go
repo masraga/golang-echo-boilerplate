@@ -12,7 +12,7 @@ func (s *Server) AssignAuthUserRole(ctx echo.Context, userId string) error {
 		return err
 	}
 
-	output, err := s.AuthService.AssignAuthUserRole(ctx.Request().Context(), auth.AssignAuthUserRoleInput{
+	output, err := s.Service.AuthService.AssignAuthUserRole(ctx.Request().Context(), auth.AssignAuthUserRoleInput{
 		UserId:    userId,
 		RoleId:    reqBody.RoleId,
 		CreatedBy: reqBody.CreatedBy,
@@ -36,7 +36,7 @@ func (s *Server) DeleteAuthUserRole(ctx echo.Context, userId string) error {
 		return err
 	}
 
-	output, err := s.AuthService.DeleteAuthUserRole(ctx.Request().Context(), auth.DeleteAuthUserRoleInput{
+	output, err := s.Service.AuthService.DeleteAuthUserRole(ctx.Request().Context(), auth.DeleteAuthUserRoleInput{
 		UserId:    userId,
 		CreatedBy: reqBody.CreatedBy,
 	})
