@@ -4,6 +4,7 @@ import (
 	"github.com/ilyakaznacheev/cleanenv"
 	"github.com/masraga/golang-echo-boilerplate/external/fcm"
 	"github.com/masraga/golang-echo-boilerplate/external/gauth"
+	"github.com/masraga/golang-echo-boilerplate/internal/app/backend/fflag"
 	"github.com/masraga/golang-echo-boilerplate/internal/crypto"
 	"github.com/masraga/golang-echo-boilerplate/internal/ctxerr"
 	"github.com/masraga/golang-echo-boilerplate/internal/service/auth"
@@ -22,6 +23,7 @@ type Config struct {
 	GoogleAuthClientSecret    gauth.ClientSecret         `env:"GOOGLE_AUTH_CLIENT_SECRET"`
 	GoogleAuthCallbackUrl     gauth.AuthRedirectUrl      `env:"GOOGLE_AUTH_CALLBACK_URL"`
 	GoogleAuthScopes          gauth.Scopes               `env:"GOOGLE_AUTH_SCOPES"`
+	FeatureFlag               fflag.Flag                 `env:"FEATURE_FLAG"`
 }
 
 func LoadConfig() *Config {
