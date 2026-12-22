@@ -12,7 +12,7 @@ func (s *Server) CreateAuthRoleContractApi(ctx echo.Context, roleId string) erro
 		return err
 	}
 
-	output, err := s.AuthService.CreateAuthRoleContractApi(ctx.Request().Context(), auth.CreateAuthRoleContractApiInput{
+	output, err := s.Service.AuthService.CreateAuthRoleContractApi(ctx.Request().Context(), auth.CreateAuthRoleContractApiInput{
 		RoleId:            roleId,
 		AuthApiContractId: reqBody.AuthApiContractId,
 		CreatedBy:         reqBody.CreatedBy,
@@ -24,7 +24,7 @@ func (s *Server) CreateAuthRoleContractApi(ctx echo.Context, roleId string) erro
 }
 
 func (s *Server) ListAuthRoleContractApis(ctx echo.Context, roleId string) error {
-	output, err := s.AuthService.ListAuthRoleContractApis(ctx.Request().Context(), auth.ListAuthRoleContractApisInput{
+	output, err := s.Service.AuthService.ListAuthRoleContractApis(ctx.Request().Context(), auth.ListAuthRoleContractApisInput{
 		RoleId: roleId,
 	})
 	if err != nil {
@@ -39,7 +39,7 @@ func (s *Server) ListAuthRoleContractApis(ctx echo.Context, roleId string) error
 }
 
 func (s *Server) DeleteAuthRoleContractApi(ctx echo.Context, roleId string, id string) error {
-	output, err := s.AuthService.DeleteAuthRoleContractApi(ctx.Request().Context(), auth.DeleteAuthRoleContractApiInput{
+	output, err := s.Service.AuthService.DeleteAuthRoleContractApi(ctx.Request().Context(), auth.DeleteAuthRoleContractApiInput{
 		Id:     id,
 		RoleId: roleId,
 	})

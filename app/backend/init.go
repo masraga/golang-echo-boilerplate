@@ -4,10 +4,11 @@ import (
 	"context"
 
 	"github.com/masraga/golang-echo-boilerplate/internal/app/backend/server"
+	"github.com/masraga/golang-echo-boilerplate/internal/service"
 	"github.com/masraga/golang-echo-boilerplate/internal/service/auth"
 )
 
-func Initialize(ctx context.Context) (cfg *Config, server *server.Server) {
+func Initialize(ctx context.Context) (cfg *Config, svr *server.Server, svc *service.Service) {
 	cfg = LoadConfig()
 	sv, err := InitializeService(ctx, cfg)
 	if err != nil {
@@ -21,5 +22,8 @@ func Initialize(ctx context.Context) (cfg *Config, server *server.Server) {
 			panic(err)
 		}
 	}
-	return cfg, sv
+	svr = server.NewServer(server.ServerOpts{
+		Service: sv,
+	})
+	return cfg, svr, sv
 }

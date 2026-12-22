@@ -13,6 +13,7 @@ import (
 	"github.com/masraga/golang-echo-boilerplate/generated/api"
 	"github.com/masraga/golang-echo-boilerplate/internal/app/backend/server"
 	"github.com/masraga/golang-echo-boilerplate/internal/crypto"
+	"github.com/masraga/golang-echo-boilerplate/internal/service"
 	"github.com/masraga/golang-echo-boilerplate/internal/service/auth"
 	"github.com/masraga/golang-echo-boilerplate/internal/testutil"
 	"github.com/masraga/golang-echo-boilerplate/internal/util/pointer"
@@ -246,8 +247,10 @@ func TestServer_AuthValidatePin(t *testing.T) {
 			}
 
 			svc := server.NewServer(server.ServerOpts{
-				AuthService:   tt.fields.AuthService,
-				CryptoService: tt.fields.CryptoService,
+				Service: &service.Service{
+					AuthService:   tt.fields.AuthService,
+					CryptoService: tt.fields.CryptoService,
+				},
 			})
 
 			err := svc.AuthValidatePin(context)

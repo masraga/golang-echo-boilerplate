@@ -12,6 +12,7 @@ import (
 	"github.com/masraga/golang-echo-boilerplate/generated/api"
 	"github.com/masraga/golang-echo-boilerplate/internal/app/backend/server"
 	"github.com/masraga/golang-echo-boilerplate/internal/crypto"
+	"github.com/masraga/golang-echo-boilerplate/internal/service"
 	"github.com/masraga/golang-echo-boilerplate/internal/service/auth"
 	"github.com/masraga/golang-echo-boilerplate/internal/testutil"
 	"go.uber.org/mock/gomock"
@@ -143,8 +144,10 @@ func TestServer_RegisterPhoneNumber(t *testing.T) {
 			}
 
 			svc := server.NewServer(server.ServerOpts{
-				AuthService:   tt.fields.AuthService,
-				CryptoService: tt.fields.CryptoService,
+				Service: &service.Service{
+					AuthService:   tt.fields.AuthService,
+					CryptoService: tt.fields.CryptoService,
+				},
 			})
 			svc.RegisterPhoneNumber(context)
 

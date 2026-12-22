@@ -9,7 +9,7 @@ import (
 // Google OAuth callback
 // (GET /api/v1/oauth/google/callback)
 func (s *Server) GoogleOAuthCallback(ctx echo.Context, params api.GoogleOAuthCallbackParams) error {
-	output, err := s.OAuthService.Callback(ctx.Request().Context(), oauth.GoogleOauthCallbackInput{
+	output, err := s.Service.OAuthService.Callback(ctx.Request().Context(), oauth.GoogleOauthCallbackInput{
 		Code:  params.Code,
 		State: params.State,
 	})

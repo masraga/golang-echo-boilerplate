@@ -11,6 +11,7 @@ import (
 	"github.com/masraga/golang-echo-boilerplate/generated/api"
 	"github.com/masraga/golang-echo-boilerplate/internal/app/backend/server"
 	"github.com/masraga/golang-echo-boilerplate/internal/crypto"
+	"github.com/masraga/golang-echo-boilerplate/internal/service"
 	"github.com/masraga/golang-echo-boilerplate/internal/service/auth"
 	"github.com/masraga/golang-echo-boilerplate/internal/testutil"
 	"go.uber.org/mock/gomock"
@@ -114,8 +115,10 @@ func TestServer_UserChangePin(t *testing.T) {
 			}
 
 			server := server.NewServer(server.ServerOpts{
-				CryptoService: tt.fields.CryptoService,
-				AuthService:   tt.fields.AuthService,
+				Service: &service.Service{
+					CryptoService: tt.fields.CryptoService,
+					AuthService:   tt.fields.AuthService,
+				},
 			})
 
 			server.UserChangePin(context)

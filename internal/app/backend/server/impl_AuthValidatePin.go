@@ -16,13 +16,13 @@ func (s *Server) AuthValidatePin(ctx echo.Context) error {
 		return err
 	}
 
-	phone, err := s.CryptoService.Decrypt(ctx.Request().Context(), crypto.DecryptInput{
+	phone, err := s.Service.CryptoService.Decrypt(ctx.Request().Context(), crypto.DecryptInput{
 		HashCode: body.PhoneNo,
 	})
 	if err != nil {
 		return returnError(ctx, err)
 	}
-	svc, err := s.AuthService.AuthValidatePin(ctx.Request().Context(), auth.AuthValidatePinInput{
+	svc, err := s.Service.AuthService.AuthValidatePin(ctx.Request().Context(), auth.AuthValidatePinInput{
 		PhoneNo:       phone.Result,
 		PinCode:       body.Pin,
 		RetypePinCode: body.RetypePin,

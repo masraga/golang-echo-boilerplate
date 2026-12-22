@@ -10,8 +10,8 @@ import (
 	"github.com/labstack/echo/v4"
 	echomiddleware "github.com/labstack/echo/v4/middleware"
 	api "github.com/masraga/golang-echo-boilerplate/generated/api"
-	"github.com/masraga/golang-echo-boilerplate/internal/app/backend/server"
 	"github.com/masraga/golang-echo-boilerplate/internal/echo/middleware"
+	"github.com/masraga/golang-echo-boilerplate/internal/service"
 	oapimiddleware "github.com/oapi-codegen/echo-middleware"
 )
 
@@ -19,10 +19,10 @@ func InitApi() {
 	e := echo.New()
 	ctx := context.Background()
 
-	config, server := Initialize(ctx)
+	config, svr, svc := Initialize(ctx)
 
-	api.RegisterHandlers(e, server)
-	RegisterMiddlewares(e, server)
+	api.RegisterHandlers(e, svr)
+	RegisterMiddlewares(e, svc)
 
 	go func() {
 		sigChan := make(chan os.Signal, 1)
@@ -42,11 +42,11 @@ func InitApi() {
 	e.Logger.Fatal(e.Start(fmt.Sprintf(":%d", config.AppPort)))
 }
 
-func RegisterMiddlewares(e *echo.Echo, server *server.Server) {
+func RegisterMiddlewares(e *echo.Echo, service *service.Service) {
 	e.Use(echomiddleware.RequestID())
 	e.Use(echomiddleware.RequestLogger())
 	e.Use(echomiddleware.Recover())
-	e.Use(middleware.AuthValidationFilterMiddleware(server.AuthService))
+	e.Use(middleware.AuthValidationFilterMiddleware(service.AuthService))
 	e.HTTPErrorHandler = middleware.HTTPErrorHandler
 	e.Use(oapimiddleware.OapiRequestValidatorWithOptions(middleware.OapiGetSwagger(), middleware.OapiValidatorOpt()))
 }

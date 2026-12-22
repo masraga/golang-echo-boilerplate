@@ -17,7 +17,7 @@ func (s *Server) GoogleOauthCodeExchange(ctx echo.Context) error {
 	for _, act := range req.Actions {
 		actions = append(actions, oauth.ExchangeTokenAction(act))
 	}
-	output, err := s.OAuthService.ExchangeToken(ctx.Request().Context(), oauth.GoogleOauthCodeExchangeInput{
+	output, err := s.Service.OAuthService.ExchangeToken(ctx.Request().Context(), oauth.GoogleOauthCodeExchangeInput{
 		Actions: actions,
 	})
 	if err != nil {

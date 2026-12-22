@@ -1,31 +1,19 @@
 package server
 
 import (
-	"github.com/masraga/golang-echo-boilerplate/internal/crypto"
-	"github.com/masraga/golang-echo-boilerplate/internal/service/auth"
-	"github.com/masraga/golang-echo-boilerplate/internal/service/notification"
-	"github.com/masraga/golang-echo-boilerplate/internal/service/oauth"
+	"github.com/masraga/golang-echo-boilerplate/internal/service"
 )
 
 type Server struct {
-	AuthService         auth.AuthServiceInterface
-	CryptoService       crypto.CryptoServiceInterface
-	NotificationService notification.NotificationServiceInterface
-	OAuthService        oauth.OAuthServiceInterface
+	Service *service.Service
 }
 
 type ServerOpts struct {
-	AuthService         auth.AuthServiceInterface
-	CryptoService       crypto.CryptoServiceInterface
-	NotificationService notification.NotificationServiceInterface
-	OAuthService        oauth.OAuthServiceInterface
+	Service *service.Service
 }
 
 func NewServer(opts ServerOpts) *Server {
 	return &Server{
-		AuthService:         opts.AuthService,
-		CryptoService:       opts.CryptoService,
-		NotificationService: opts.NotificationService,
-		OAuthService:        opts.OAuthService,
+		Service: opts.Service,
 	}
 }

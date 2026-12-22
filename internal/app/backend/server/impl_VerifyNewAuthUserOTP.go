@@ -14,13 +14,13 @@ func (s *Server) VerifyNewAuthUserOTP(ctx echo.Context) error {
 		return err
 	}
 
-	phone, err := s.CryptoService.Decrypt(ctx.Request().Context(), crypto.DecryptInput{
+	phone, err := s.Service.CryptoService.Decrypt(ctx.Request().Context(), crypto.DecryptInput{
 		HashCode: reqBody.PhoneNo,
 	})
 	if err != nil {
 		return returnError(ctx, err)
 	}
-	output, err := s.AuthService.VerifyOtp(ctx.Request().Context(), auth.VerifyOtpInput{
+	output, err := s.Service.AuthService.VerifyOtp(ctx.Request().Context(), auth.VerifyOtpInput{
 		PhoneNo: phone.Result,
 		OtpCode: reqBody.Otp,
 	})

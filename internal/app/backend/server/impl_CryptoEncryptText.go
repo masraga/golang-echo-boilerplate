@@ -14,7 +14,7 @@ func (s *Server) CryptoEncryptText(ctx echo.Context) error {
 		return err
 	}
 
-	output, err := s.CryptoService.Encrypt(ctx.Request().Context(), crypto.EncryptInput{
+	output, err := s.Service.CryptoService.Encrypt(ctx.Request().Context(), crypto.EncryptInput{
 		PlainText: reqBody.PlainText,
 	})
 	if err != nil {
