@@ -46,6 +46,7 @@ func RegisterMiddlewares(e *echo.Echo, service *service.Service) {
 	e.Use(echomiddleware.RequestID())
 	e.Use(echomiddleware.RequestLogger())
 	e.Use(echomiddleware.Recover())
+	e.Use(middleware.CorsValidate())
 	e.Use(middleware.AuthValidationFilterMiddleware(service.AuthService))
 	e.HTTPErrorHandler = middleware.HTTPErrorHandler
 	e.Use(oapimiddleware.OapiRequestValidatorWithOptions(middleware.OapiGetSwagger(), middleware.OapiValidatorOpt()))

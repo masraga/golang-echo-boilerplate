@@ -1,8 +1,38 @@
 package middleware
 
+import (
+	"net/http"
+
+	"github.com/labstack/echo/v4"
+)
+
 const (
 	AuthValidationFilterMethodPost = "POST"
 	AuthValidationFilterMethodGet  = "GET"
+)
+
+var (
+	CorsAllowedOrigin []string = []string{
+		"http://localhost",
+		"http://127.0.0.1",
+	}
+	CorsAllowedMethod []string = []string{
+		http.MethodGet,
+		http.MethodHead,
+		http.MethodPut,
+		http.MethodPatch,
+		http.MethodPost,
+		http.MethodDelete,
+	}
+	CorsAllowedHeader []string = []string{
+		echo.HeaderOrigin,
+		echo.HeaderContentType,
+		echo.HeaderAccept,
+		echo.HeaderAuthorization,
+	}
+	CorsExposeHeader []string = []string{
+		"X-Request-Id",
+	}
 )
 
 var (
